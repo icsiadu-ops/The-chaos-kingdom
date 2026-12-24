@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>THE CHAOS KINGDOM 👑</title>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            pastelPink: '#FFE4EC',
+            deepPink: '#FF7AA2',
+            lavender: '#E8DEF8',
+            deepLav: '#9E7BFF',
+            babyBlue: '#D6F0FF',
+            deepBlue: '#56B4E9',
+            cream: '#FFFDF9',
+            softGold: '#FFD166',
+            cocoa: '#4A3548',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --pink: #FFE4EC;
+      --lavender: #E8DEF8;
+      --blue: #D6F0FF;
+      --cream: #FFFDF9;
+      --gold: #FFD166;
+      --cocoa: #4A3548;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--cocoa);
+      background: linear-gradient(135deg, #FFE4EC 0%, #E8DEF8 45%, #D6F0FF 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 92px; /* space for mobile bottom nav */
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 40px;
+      }
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Soft Cartoon Card Styling */
+    .kingdom-card {
+      background: rgba(255, 253, 249, 0.92);
+      border: 3px solid #FFFFFF;
+      border-radius: 28px;
+      box-shadow: 0 10px 28px rgba(74, 53, 72, 0.1), 0 4px 0 rgba(255, 194, 214, 0.6);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Bouncy Cartoon Button */
+    .btn-chaos {
+      font-family: 'Fredoka', sans-serif;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .btn-chaos:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+    .btn-chaos:active {
+      transform: translateY(2px) scale(0.96);
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    @keyframes floatCloud {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-10deg) scale(1.06); }
+      40% { transform: rotate(10deg) scale(1.06); }
+      60% { transform: rotate(-6deg) scale(1.03); }
+      80% { transform: rotate(6deg) scale(1.03); }
+    }
+    @keyframes boing {
+      0% { transform: scale(1, 1); }
+      25% { transform: scale(1.18, 0.82); }
+      50% { transform: scale(0.88, 1.15); }
+      75% { transform: scale(1.05, 0.95); }
+      100% { transform: scale(1, 1); }
+    }
+    @keyframes sassyTilt {
+      0% { transform: rotate(0deg); }
+      30% { transform: rotate(-12deg) translateY(-6px); }
+      70% { transform: rotate(8deg) translateY(-2px); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes sparklePop {
+      0% { transform: scale(0) rotate(0deg); opacity: 0; }
+      50% { transform: scale(1.2) rotate(15deg); opacity: 1; }
+      100% { transform: scale(0.6) rotate(30deg); opacity: 0; }
+    }
+    @keyframes crownGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.7)); transform: translateY(0) scale(1); }
+      50% { filter: drop-shadow(0 0 24px rgba(255, 166, 0, 0.95)); transform: translateY(-8px) scale(1.06); }
+    }
+    @keyframes emojiRise {
+      0% { transform: translate(-50%, 0) scale(0.6); opacity: 1; }
+      100% { transform: translate(-50%, -85px) scale(1.35); opacity: 0; }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(108vh) rotate(720deg); opacity: 0.9; }
+    }
+    @keyframes spinWheel {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .animate-cloud { animation: floatCloud 7s ease-in-out infinite; }
+    .animate-wiggle-once { animation: wiggle 0.55s ease-in-out; }
+    .animate-boing-once { animation: boing 0.5s ease-in-out; }
+    .animate-sassy-once { animation: sassyTilt 0.55s ease-in-out; }
+    .animate-crown-glow { animation: crownGlow 2.4s ease-in-out infinite; }
+    .animate-spin-once { animation: spinWheel 0.55s cubic-bezier(0.25, 1, 0.5, 1); }
+
+    /* Comic Speech Bubble */
+    .speech-bubble {
+      position: relative;
+      background: #FFFFFF;
+      border: 3px solid #FF9EC4;
+      border-radius: 22px;
+      box-shadow: 0 6px 0 rgba(255, 158, 196, 0.35);
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 18px;
+      height: 18px;
+      background: #FFFFFF;
+      border-right: 3px solid #FF9EC4;
+      border-bottom: 3px solid #FF9EC4;
+    }
+
+    /* Royal Certificate Border */
+    .certificate-frame {
+      background: linear-gradient(145deg, #FFFDF9 0%, #FFF4D6 100%);
+      border: 4px dashed #F4B942;
+      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.8), 0 12px 26px rgba(244, 185, 66, 0.25);
+    }
+
+    /* Floating Emoji Particle */
+    .floating-emoji {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.75rem;
+      z-index: 9999;
+      animation: emojiRise 1s ease-out forwards;
+    }
+
+    /* Confetti Piece */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 10002;
+      pointer-events: none;
+      border-radius: 4px;
+      animation: confettiFall linear forwards;
+    }
+
+    /* Hide scrollbar for horizontal chips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Whack-a-hamster holes */
+    .hamster-hole {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 80%, #5B3E4D 0%, #3E2733 70%);
+      border: 4px solid #FFF;
+      box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.45), 0 4px 10px rgba(74, 53, 72, 0.15);
+    }
+    .hamster-mole {
+      position: absolute;
+      left: 50%;
+      bottom: -100%;
+      transform: translateX(-50%);
+      transition: bottom 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .hamster-hole.active .hamster-mole {
+      bottom: 4px;
+    }
+
+    /* Canvas responsive */
+    #horseCanvas {
+      width: 100%;
+      height: 220px;
+      display: block;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pastelPink selection:text-cocoa">
+
+  <!-- Decorative Floating Background Clouds & Sparkles -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden="true">
+    <div class="animate-cloud absolute top-8 left-4 text-5xl opacity-55">☁️</div>
+    <div class="animate-cloud absolute top-24 right-6 text-4xl opacity-50" style="animation-delay: -2s;">☁️</div>
+    <div class="animate-float absolute top-1/3 left-6 text-2xl opacity-70">✨</div>
+    <div class="animate-float absolute top-1/2 right-8 text-3xl opacity-60" style="animation-delay: -1.2s;">💖</div>
+    <div class="animate-float absolute bottom-32 left-10 text-3xl opacity-55" style="animation-delay: -2.4s;">👑</div>
+    <div class="animate-cloud absolute bottom-16 right-12 text-5xl opacity-45" style="animation-delay: -4s;">☁️</div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 px-3 pt-3 pb-1">
+    <div class="max-w-5xl mx-auto kingdom-card px-4 py-2.5 flex items-center justify-between gap-2">
+      <a href="#hero" class="flex items-center gap-2 font-display font-bold text-lg sm:text-xl text-cocoa">
+        <span class="text-2xl animate-float inline-block">👑</span>
+        <span class="bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 bg-clip-text text-transparent">
+          THE CHAOS KINGDOM
+        </span>
+      </a>
+
+      <!-- Quick Stats & Sound Toggle -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-1.5 bg-pastelPink/80 border-2 border-white px-3 py-1 rounded-full text-sm font-bold shadow-sm">
+          <span>✨</span>
+          <span id="headerPoints">0</span>
+          <span class="text-xs opacity-75">pts</span>
+        </div>
+        <button id="soundToggleBtn" class="btn-chaos flex items-center gap-1.5 bg-lavender border-2 border-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold text-cocoa shadow-sm" aria-label="Toggle Sound">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="hidden sm:inline">Sound ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Quick Room Nav -->
+    <nav class="hidden md:flex max-w-4xl mx-auto mt-2 justify-center gap-2 flex-wrap">
+      <a href="#hero" class="btn-chaos bg-white/85 hover:bg-pastelPink px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm border border-white">🏰 Throne</a>
+      <a href="#fashion" class="btn-chaos bg-white/85 hover:bg-lavender px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm border border-white">👗 Dress-Up</a>
+      <a href="#pets" class="btn-chaos bg-white/85 hover:bg-babyBlue px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm border border-white">🐾 Animal Gang</a>
+      <a href="#games" class="btn-chaos bg-white/85 hover:bg-pastelPink px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm border border-white">🎮 Mini-Games</a>
+      <a href="#brother-mission" class="btn-chaos bg-white/85 hover:bg-yellow-100 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm border border-white">🕵️ Secret Mission</a>
+      <a href="#surprises" class="btn-chaos bg-white/85 hover:bg-lavender px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm border border-white">📰 Chaos News</a>
+      <a href="#coronation" class="btn-chaos bg-softGold/90 hover:bg-softGold px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm border border-white">👑 Crown</a>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 pt-4 space-y-10 sm:space-y-14">
+
+    <!-- 1. HERO / ROYAL ENTRANCE -->
+    <section id="hero" class="scroll-mt-24">
+      <div class="kingdom-card p-5 sm:p-8 text-center relative overflow-hidden">
+        <!-- Cute corner sparkles -->
+        <span class="absolute top-3 left-4 text-xl animate-float">🌸</span>
+        <span class="absolute top-3 right-4 text-xl animate-float" style="animation-delay: -1s;">💫</span>
+
+        <div class="inline-flex items-center gap-2 bg-white/90 border-2 border-pink-200 px-4 py-1 rounded-full text-xs sm:text-sm font-bold text-pink-500 shadow-sm mb-3">
+          <span>OFFICIAL ROYAL DECREE</span>
+          <span>•</span>
+          <span>EST. WHENEVER SHE WOKE UP</span>
+        </div>
+
+        <h1 class="font-display font-bold text-3xl sm:text-5xl text-cocoa leading-tight mb-2">
+          Welcome to <br class="sm:hidden" />
+          <span class="bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 bg-clip-text text-transparent">
+            The Chaos Kingdom 👑
+          </span>
+        </h1>
+        <p class="text-sm sm:text-base font-semibold text-cocoa/80 max-w-xl mx-auto mb-5">
+          A totally serious royal universe built exclusively for our favorite <strong>Pocket-Sized Queen (5'4")</strong>. Tap everything, bully the hamster (politely), and collect Princess Points!
+        </p>
+
+        <!-- Stats Bar -->
+        <div class="flex flex-wrap justify-center gap-2.5 sm:gap-4 mb-6">
+          <div class="bg-pastelPink border-2 border-white px-4 py-2 rounded-2xl shadow-sm flex items-center gap-2">
+            <span class="text-xl">🌟</span>
+            <div class="text-left">
+              <div class="text-[10px] uppercase tracking-wider font-extrabold text-pink-600">Princess Points</div>
+              <div class="font-display font-bold text-lg leading-none" id="statPoints">0</div>
+            </div>
+          </div>
+          <div class="bg-lavender border-2 border-white px-4 py-2 rounded-2xl shadow-sm flex items-center gap-2">
+            <span class="text-xl" id="statMoodEmoji">😌</span>
+            <div class="text-left">
+              <div class="text-[10px] uppercase tracking-wider font-extrabold text-purple-600">Current Mood</div>
+              <div class="font-display font-bold text-sm sm:text-base leading-none" id="statMood">Unbothered Royalty</div>
+            </div>
+          </div>
+          <div class="bg-babyBlue border-2 border-white px-4 py-2 rounded-2xl shadow-sm flex items-center gap-2">
+            <span class="text-xl">📏</span>
+            <div class="text-left">
+              <div class="text-[10px] uppercase tracking-wider font-extrabold text-sky-600">Certified Height</div>
+              <div class="font-display font-bold text-lg leading-none">5'4" Queen</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Avatar + Speech Bubble + Height Certificate Grid -->
+        <div class="grid md:grid-cols-2 gap-6 items-center mt-2">
+          <!-- Clickable Avatar Column -->
+          <div class="flex flex-col items-center">
+            <div id="heroSpeechBubble" class="speech-bubble px-5 py-3 mb-4 max-w-xs text-sm sm:text-base font-bold text-cocoa transition-all">
+              "Tap me! I have very important royal nonsense to say. 👑"
+            </div>
+            <button id="heroAvatarBtn" class="btn-chaos relative group focus:outline-none" aria-label="Tap the Pocket-Sized Queen">
+              <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-gradient-to-b from-pastelPink via-white to-babyBlue border-4 border-white shadow-lg flex items-center justify-center overflow-hidden">
+                <!-- Shared Hero SVG Preview -->
+                <div id="heroAvatarMount" class="w-52 h-52 sm:w-60 sm:h-60"></div>
+              </div>
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-pink-500 text-white text-xs font-display font-bold px-3.5 py-1 rounded-full shadow-md whitespace-nowrap">
+                👆 Tap Queen for Dialogue
+              </span>
+            </button>
+          </div>
+
+          <!-- Official Height Certificate -->
+          <div class="certificate-frame rounded-3xl p-5 sm:p-6 text-left relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 text-6xl opacity-20 rotate-12 pointer-events-none">👑</div>
+            <div class="flex items-center justify-between border-b-2 border-amber-300/70 pb-2 mb-3">
+              <div>
+                <div class="text-[11px] font-extrabold tracking-widest text-amber-600 uppercase">Royal Bureau of Smols</div>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-cocoa">OFFICIAL HEIGHT CERTIFICATE</h2>
+              </div>
+              <span class="text-3xl">📜</span>
+            </div>
+            <div class="space-y-2.5 text-sm sm:text-base font-bold text-cocoa/90">
+              <div class="flex justify-between items-center bg-white/75 rounded-xl px-3 py-2">
+                <span class="text-amber-700">Height:</span>
+                <span class="font-display text-lg text-pink-500">5'4" (Concentrated Magic)</span>
+              </div>
+              <div class="flex justify-between items-center bg-white/75 rounded-xl px-3 py-2">
+                <span class="text-amber-700">Title:</span>
+                <span class="font-display text-base text-purple-600">Pocket-Sized Queen 👑</span>
+              </div>
+              <div class="bg-white/85 rounded-xl p-3 border border-amber-200">
+                <div class="text-xs uppercase tracking-wider text-amber-600 font-extrabold mb-1">Official Status:</div>
+                <p class="font-display font-semibold text-cocoa leading-snug">
+                  "Officially certified queen. Height department is still investigating."
+                </p>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-700/80">Signed: Billu the Cat (reluctantly)</span>
+              <div class="w-12 h-12 rounded-full bg-amber-300/90 border-2 border-white shadow flex items-center justify-center text-xs font-display font-bold text-amber-900 -rotate-12">
+                100%<br/>REAL
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FASHION DISASTER (DRESS-UP STUDIO) -->
+    <section id="fashion" class="scroll-mt-24">
+      <div class="kingdom-card p-5 sm:p-7">
+        <div class="text-center mb-5">
+          <span class="inline-block bg-lavender text-purple-700 font-display font-bold text-xs px-3 py-1 rounded-full mb-2">👗 ROYAL WARDROBE</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-cocoa">Fashion Disaster Studio</h2>
+          <p class="text-sm font-semibold text-cocoa/75 mt-1">Mix & match outfits, crowns, hair, and chaotic accessories. Our 5'4" icon pulls off literally everything.</p>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-6 items-center">
+          <!-- Avatar Stage -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="w-full max-w-xs aspect-square rounded-[32px] bg-gradient-to-br from-pastelPink via-cream to-babyBlue border-4 border-white shadow-inner flex flex-col items-center justify-center p-3 relative">
+              <span class="absolute top-3 left-3 text-xs font-bold bg-white/80 px-2.5 py-1 rounded-full shadow-sm">📏 5'4" Slay</span>
+              <div id="dressupAvatarMount" class="w-full h-full max-w-[260px] max-h-[260px]"></div>
+            </div>
+            <div class="flex gap-2.5 mt-4 w-full max-w-xs">
+              <button id="randomizeFitBtn" class="btn-chaos flex-1 bg-lavender hover:bg-purple-200 border-2 border-white text-cocoa font-bold py-2.5 px-3 rounded-2xl shadow text-sm">
+                🎲 Randomize
+              </button>
+              <button id="rateFitBtn" class="btn-chaos flex-1 bg-gradient-to-r from-pink-400 to-rose-400 text-white border-2 border-white font-bold py-2.5 px-3 rounded-2xl shadow text-sm">
+                ✨ Rate My Fit
+              </button>
+            </div>
+          </div>
+
+          <!-- Wardrobe Controls -->
+          <div class="md:col-span-7 space-y-4">
+            <!-- Outfits -->
+            <div class="bg-pastelPink/45 p-3.5 rounded-2xl border-2 border-white">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-pink-600 mb-2">👗 Outfits</div>
+              <div id="outfitOptions" class="flex flex-wrap gap-2"></div>
+            </div>
+            <!-- Hairstyles -->
+            <div class="bg-lavender/55 p-3.5 rounded-2xl border-2 border-white">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-purple-600 mb-2">💇 Hairstyles</div>
+              <div id="hairOptions" class="flex flex-wrap gap-2"></div>
+            </div>
+            <!-- Crowns / Headwear -->
+            <div class="bg-yellow-50/90 p-3.5 rounded-2xl border-2 border-white">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600 mb-2">👑 Crowns & Headwear</div>
+              <div id="crownOptions" class="flex flex-wrap gap-2"></div>
+            </div>
+            <!-- Accessories -->
+            <div class="bg-babyBlue/60 p-3.5 rounded-2xl border-2 border-white">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-sky-600 mb-2">🕶️ Chaotic Accessories</div>
+              <div id="accessoryOptions" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HER ANIMAL GANG -->
+    <section id="pets" class="scroll-mt-24">
+      <div class="text-center mb-5">
+        <span class="inline-block bg-babyBlue text-sky-700 font-display font-bold text-xs px-3 py-1 rounded-full mb-2">🐾 ROYAL ENTOURAGE</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-cocoa">Her Animal Gang</h2>
+        <p class="text-sm font-semibold text-cocoa/75 mt-1">Click/tap each chaotic creature to hear their excuses and boost their meters!</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- BILLU THE CAT -->
+        <div class="kingdom-card p-5 flex flex-col items-center text-center bg-gradient-to-b from-white to-lavender/50">
+          <div class="flex items-center justify-between w-full mb-2">
+            <span class="bg-purple-100 text-purple-700 text-xs font-extrabold px-2.5 py-1 rounded-full">LANDLORD ENERGY</span>
+            <span class="text-xs font-bold text-cocoa/70">Sass: <span id="catScore">0</span></span>
+          </div>
+          <div id="catDialogue" class="speech-bubble px-3.5 py-2 text-xs sm:text-sm font-bold min-h-[54px] flex items-center justify-center mb-3 w-full">
+            "Pay rent. Or bring tuna."
+          </div>
+          <button id="catBtn" class="btn-chaos focus:outline-none my-1" aria-label="Pet Billu the Cat">
+            <!-- Cute SVG Cat -->
+            <svg viewBox="0 0 180 160" class="w-40 h-36 drop-shadow-md">
+              <!-- Tail -->
+              <path d="M135 120 Q168 110 160 72 Q156 58 148 64" fill="none" stroke="#9E7BFF" stroke-width="12" stroke-linecap="round"/>
+              <!-- Body -->
+              <ellipse cx="92" cy="118" rx="46" ry="30" fill="#B69CFF" stroke="#4A3548" stroke-width="3.5"/>
+              <ellipse cx="92" cy="122" rx="28" ry="18" fill="#F4EEFF"/>
+              <!-- Paws -->
+              <ellipse cx="66" cy="144" rx="12" ry="8" fill="#F4EEFF" stroke="#4A3548" stroke-width="3"/>
+              <ellipse cx="116" cy="144" rx="12" ry="8" fill="#F4EEFF" stroke="#4A3548" stroke-width="3"/>
+              <!-- Head -->
+              <ellipse cx="90" cy="68" rx="44" ry="36" fill="#B69CFF" stroke="#4A3548" stroke-width="3.5"/>
+              <!-- Ears -->
+              <polygon points="56,44 48,14 78,34" fill="#B69CFF" stroke="#4A3548" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="58,38 54,22 72,34" fill="#FFBFD4"/>
+              <polygon points="124,44 132,14 102,34" fill="#B69CFF" stroke="#4A3548" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="122,38 126,22 108,34" fill="#FFBFD4"/>
+              <!-- Sassy Half-closed Eyes -->
+              <line x1="66" y1="62" x2="82" y2="66" stroke="#4A3548" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M68 65 A6 6 0 0 0 80 67" fill="#4A3548"/>
+              <line x1="114" y1="62" x2="98" y2="66" stroke="#4A3548" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M100 67 A6 6 0 0 0 112 65" fill="#4A3548"/>
+              <!-- Nose & Grumpy Mouth -->
+              <polygon points="86,74 94,74 90,80" fill="#FF7AA2"/>
+              <path d="M82 86 Q90 80 98 86" fill="none" stroke="#4A3548" stroke-width="3" stroke-linecap="round"/>
+              <!-- Whiskers -->
+              <line x1="56" y1="74" x2="36" y2="70" stroke="#4A3548" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="56" y1="81" x2="38" y2="83" stroke="#4A3548" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="124" y1="74" x2="144" y2="70" stroke="#4A3548" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="124" y1="81" x2="142" y2="83" stroke="#4A3548" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Tiny Crown -->
+              <polygon points="78,32 82,18 90,28 98,18 102,32" fill="#FFD166" stroke="#4A3548" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <h3 class="font-display font-bold text-xl text-cocoa">Billu the Cat</h3>
+          <p class="text-xs font-semibold text-cocoa/70 mt-0.5 mb-3">Attitude problem • Lazy • Thinks he owns the kingdom</p>
+          <div class="w-full bg-white rounded-full h-3 border border-purple-200 overflow-hidden">
+            <div id="catBar" class="bg-gradient-to-r from-purple-400 to-pink-400 h-full w-1/4 transition-all duration-300"></div>
+          </div>
+          <span class="text-[11px] font-bold text-purple-600 mt-1.5">👆 Tap Billu to be judged</span>
+        </div>
+
+        <!-- THE DOG -->
+        <div class="kingdom-card p-5 flex flex-col items-center text-center bg-gradient-to-b from-white to-babyBlue/55">
+          <div class="flex items-center justify-between w-full mb-2">
+            <span class="bg-sky-100 text-sky-700 text-xs font-extrabold px-2.5 py-1 rounded-full">HEAD BODYGUARD</span>
+            <span class="text-xs font-bold text-cocoa/70">Loyalty: <span id="dogScore">0</span></span>
+          </div>
+          <div id="dogDialogue" class="speech-bubble px-3.5 py-2 text-xs sm:text-sm font-bold min-h-[54px] flex items-center justify-center mb-3 w-full">
+            "Do not worry, I barked at the wind."
+          </div>
+          <button id="dogBtn" class="btn-chaos focus:outline-none my-1" aria-label="Boop The Dog">
+            <!-- Cute SVG Dog -->
+            <svg viewBox="0 0 180 160" class="w-40 h-36 drop-shadow-md">
+              <!-- Wagging Tail -->
+              <path d="M134 114 Q162 96 154 78" fill="none" stroke="#E0A96D" stroke-width="11" stroke-linecap="round"/>
+              <!-- Body -->
+              <ellipse cx="90" cy="118" rx="44" ry="30" fill="#F0C28B" stroke="#4A3548" stroke-width="3.5"/>
+              <!-- Security Vest -->
+              <path d="M56 106 L124 106 L120 138 L60 138 Z" fill="#56B4E9" stroke="#4A3548" stroke-width="3" stroke-linejoin="round"/>
+              <text x="90" y="126" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-weight="700" font-size="11">SECURITY</text>
+              <!-- Floppy Ears -->
+              <ellipse cx="48" cy="70" rx="16" ry="26" fill="#C98A52" stroke="#4A3548" stroke-width="3.5" transform="rotate(14 48 70)"/>
+              <ellipse cx="132" cy="70" rx="16" ry="26" fill="#C98A52" stroke="#4A3548" stroke-width="3.5" transform="rotate(-14 132 70)"/>
+              <!-- Head -->
+              <circle cx="90" cy="68" r="40" fill="#F0C28B" stroke="#4A3548" stroke-width="3.5"/>
+              <!-- Snout -->
+              <ellipse cx="90" cy="82" rx="18" ry="13" fill="#FFF2E0"/>
+              <!-- Sparkling Loyal Eyes -->
+              <circle cx="74" cy="62" r="6" fill="#4A3548"/>
+              <circle cx="76" cy="60" r="2.2" fill="#FFFFFF"/>
+              <circle cx="106" cy="62" r="6" fill="#4A3548"/>
+              <circle cx="108" cy="60" r="2.2" fill="#FFFFFF"/>
+              <!-- Nose & Happy Tongue -->
+              <ellipse cx="90" cy="76" rx="7" ry="5" fill="#4A3548"/>
+              <path d="M82 86 Q90 95 98 86" fill="none" stroke="#4A3548" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M86 88 Q90 100 94 88" fill="#FF7AA2" stroke="#4A3548" stroke-width="2"/>
+              <!-- Cool Bodyguard Earpiece -->
+              <circle cx="55" cy="74" r="4" fill="#333"/>
+              <!-- Blush -->
+              <ellipse cx="64" cy="74" rx="6" ry="3.5" fill="#FF9EC4" opacity="0.7"/>
+              <ellipse cx="116" cy="74" rx="6" ry="3.5" fill="#FF9EC4" opacity="0.7"/>
+            </svg>
+          </button>
+          <h3 class="font-display font-bold text-xl text-cocoa">The Dog</h3>
+          <p class="text-xs font-semibold text-cocoa/70 mt-0.5 mb-3">Overprotective • Loyal • Very dramatic</p>
+          <div class="w-full bg-white rounded-full h-3 border border-sky-200 overflow-hidden">
+            <div id="dogBar" class="bg-gradient-to-r from-sky-400 to-cyan-300 h-full w-1/3 transition-all duration-300"></div>
+          </div>
+          <span class="text-[11px] font-bold text-sky-600 mt-1.5">👆 Tap for dramatic protection</span>
+        </div>
+
+        <!-- THE HAMSTER -->
+        <div class="kingdom-card p-5 flex flex-col items-center text-center bg-gradient-to-b from-white to-pastelPink/60">
+          <div class="flex items-center justify-between w-full mb-2">
+            <span class="bg-pink-100 text-pink-700 text-xs font-extrabold px-2.5 py-1 rounded-full">TINY CRIMINAL</span>
+            <span class="text-xs font-bold text-cocoa/70">Chaos: <span id="hamsterScore">0</span></span>
+          </div>
+          <div id="hamsterDialogue" class="speech-bubble px-3.5 py-2 text-xs sm:text-sm font-bold min-h-[54px] flex items-center justify-center mb-3 w-full">
+            "I plead the fifth. Hide your chips."
+          </div>
+          <button id="hamsterBtn" class="btn-chaos focus:outline-none my-1" aria-label="Poke The Hamster">
+            <!-- Cute SVG Hamster -->
+            <svg viewBox="0 0 180 160" class="w-40 h-36 drop-shadow-md">
+              <!-- Chubby Round Body -->
+              <ellipse cx="90" cy="96" rx="52" ry="48" fill="#F8C89B" stroke="#4A3548" stroke-width="3.5"/>
+              <ellipse cx="90" cy="112" rx="34" ry="28" fill="#FFF7EB"/>
+              <!-- Round Ears -->
+              <circle cx="56" cy="52" r="14" fill="#F8C89B" stroke="#4A3548" stroke-width="3.5"/>
+              <circle cx="56" cy="52" r="7" fill="#FF9EC4"/>
+              <circle cx="124" cy="52" r="14" fill="#F8C89B" stroke="#4A3548" stroke-width="3.5"/>
+              <circle cx="124" cy="52" r="7" fill="#FF9EC4"/>
+              <!-- Puffy Cheeks -->
+              <ellipse cx="56" cy="92" rx="18" ry="15" fill="#FFBFD4" opacity="0.85"/>
+              <ellipse cx="124" cy="92" rx="18" ry="15" fill="#FFBFD4" opacity="0.85"/>
+              <!-- Chaotic Eyes -->
+              <circle cx="72" cy="76" r="6" fill="#4A3548"/>
+              <circle cx="74" cy="74" r="2.2" fill="#FFFFFF"/>
+              <circle cx="108" cy="76" r="6" fill="#4A3548"/>
+              <circle cx="110" cy="74" r="2.2" fill="#FFFFFF"/>
+              <!-- Nose & Buck Tooth -->
+              <polygon points="86,84 94,84 90,89" fill="#FF7AA2"/>
+              <rect x="86" y="92" width="8" height="6" rx="1.5" fill="#FFFFFF" stroke="#4A3548" stroke-width="2"/>
+              <!-- Stolen Cookie in Paws -->
+              <circle cx="90" cy="122" r="15" fill="#D9985F" stroke="#4A3548" stroke-width="2.5"/>
+              <circle cx="85" cy="118" r="2" fill="#4A3548"/>
+              <circle cx="95" cy="120" r="2" fill="#4A3548"/>
+              <circle cx="89" cy="127" r="2" fill="#4A3548"/>
+              <!-- Tiny Paws -->
+              <circle cx="74" cy="122" r="6" fill="#FFE0D1" stroke="#4A3548" stroke-width="2.2"/>
+              <circle cx="106" cy="122" r="6" fill="#FFE0D1" stroke="#4A3548" stroke-width="2.2"/>
+              <!-- Bandit Mask Vibe -->
+              <path d="M54 74 Q90 60 126 74" fill="none" stroke="#4A3548" stroke-width="4" stroke-linecap="round" opacity="0.18"/>
+            </svg>
+          </button>
+          <h3 class="font-display font-bold text-xl text-cocoa">The Hamster</h3>
+          <p class="text-xs font-semibold text-cocoa/70 mt-0.5 mb-3">Tiny criminal • Steals snacks • Zero regrets</p>
+          <div class="w-full bg-white rounded-full h-3 border border-pink-200 overflow-hidden">
+            <div id="hamsterBar" class="bg-gradient-to-r from-pink-400 to-amber-400 h-full w-2/5 transition-all duration-300"></div>
+          </div>
+          <span class="text-[11px] font-bold text-pink-600 mt-1.5">👆 Tap to politely bully</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PLAYABLE MINI-GAMES ARENA -->
+    <section id="games" class="scroll-mt-24">
+      <div class="kingdom-card p-4 sm:p-7">
+        <div class="text-center mb-5">
+          <span class="inline-block bg-pastelPink text-pink-700 font-display font-bold text-xs px-3 py-1 rounded-full mb-2">🎮 ARCADE</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-cocoa">Royal Mini-Games</h2>
+          <p class="text-sm font-semibold text-cocoa/75 mt-1">Earn Princess Points & prove who runs the kingdom!</p>
+        </div>
+
+        <!-- Game Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-5">
+          <button data-game-tab="horse" class="game-tab btn-chaos bg-pink-500 text-white font-bold px-4 py-2 rounded-full text-sm shadow border-2 border-white">
+            🐴 Horse Riding Adventure
+          </button>
+          <button data-game-tab="hamster" class="game-tab btn-chaos bg-white text-cocoa font-bold px-4 py-2 rounded-full text-sm shadow border-2 border-pink-100">
+            🐹 Save The Hamster
+          </button>
+          <button data-game-tab="mood" class="game-tab btn-chaos bg-white text-cocoa font-bold px-4 py-2 rounded-full text-sm shadow border-2 border-pink-100">
+            🎲 Mood Randomizer
+          </button>
+        </div>
+
+        <!-- GAME A: HORSE RIDING ADVENTURE -->
+        <div id="game-horse" class="game-panel">
+          <div class="bg-gradient-to-b from-babyBlue via-white to-emerald-50 border-4 border-white rounded-3xl p-3 sm:p-4 shadow-inner">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+              <div class="flex items-center gap-3 text-sm font-display font-bold">
+                <span class="bg-white/90 px-3 py-1 rounded-full shadow-sm">🥕 Score: <span id="horseScore">0</span></span>
+                <span class="bg-white/90 px-3 py-1 rounded-full shadow-sm">🏆 Best: <span id="horseBest">0</span></span>
+              </div>
+              <button id="horseStartBtn" class="btn-chaos bg-gradient-to-r from-pink-400 to-rose-400 text-white font-bold px-4 py-1.5 rounded-full text-sm shadow">
+                ▶ Start Ride
+              </button>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden border-2 border-sky-200 bg-sky-100">
+              <canvas id="horseCanvas"></canvas>
+              <div id="horseOverlay" class="absolute inset-0 bg-cocoa/35 backdrop-blur-[2px] flex flex-col items-center justify-center text-white text-center p-4">
+                <div class="text-4xl mb-1">🦄✨</div>
+                <h3 id="horseOverlayTitle" class="font-display font-bold text-2xl drop-shadow">Horse Riding Adventure</h3>
+                <p id="horseOverlaySub" class="text-sm font-bold opacity-95 mb-3 max-w-xs">Tap / Click / Space to jump over dramatic cats, rocks & traffic cones. Collect carrots for +10 pts!</p>
+                <button id="horseOverlayBtn" class="btn-chaos bg-softGold text-cocoa font-bold px-6 py-2.5 rounded-full shadow-lg border-2 border-white">
+                  Let's Ride! 🐴
+                </button>
+              </div>
+            </div>
+            <p class="text-center text-xs font-bold text-cocoa/65 mt-2">
+              Controls: Tap anywhere on the track or press <kbd class="bg-white px-1.5 py-0.5 rounded border">Space</kbd> to jump!
+            </p>
+          </div>
+        </div>
+
+        <!-- GAME B: SAVE THE HAMSTER -->
+        <div id="game-hamster" class="game-panel hidden">
+          <div class="bg-gradient-to-b from-pastelPink/60 to-lavender/60 border-4 border-white rounded-3xl p-4 sm:p-5 shadow-inner text-center">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2 text-sm font-display font-bold">
+                <span class="bg-white px-3 py-1 rounded-full shadow-sm">🐹 Caught: <span id="moleScore">0</span></span>
+                <span class="bg-white px-3 py-1 rounded-full shadow-sm">⏱️ Time: <span id="moleTime">20</span>s</span>
+                <span class="bg-white px-3 py-1 rounded-full shadow-sm">🔥 Combo: <span id="moleCombo">0</span>x</span>
+              </div>
+              <button id="moleStartBtn" class="btn-chaos bg-gradient-to-r from-purple-400 to-pink-400 text-white font-bold px-5 py-1.5 rounded-full text-sm shadow">
+                ▶ Start Chaos
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-cocoa/80 mb-3">The criminal hamster escaped with the snacks! Tap him as fast as you can before the timer runs out.</p>
+            <div id="hamsterGrid" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto">
+              <!-- 6 Holes generated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME C: MOOD RANDOMIZER -->
+        <div id="game-mood" class="game-panel hidden">
+          <div class="bg-gradient-to-br from-lavender via-white to-pastelPink border-4 border-white rounded-3xl p-6 text-center shadow-inner">
+            <div id="moodDisplayCard" class="max-w-md mx-auto bg-white rounded-3xl p-6 border-2 border-purple-200 shadow-md mb-5 transition-all">
+              <div id="moodEmojiBig" class="text-6xl mb-2 inline-block">😌</div>
+              <h3 id="moodTitleBig" class="font-display font-bold text-2xl sm:text-3xl text-purple-600 mb-2">Unbothered Royalty</h3>
+              <p id="moodActivityBig" class="text-sm sm:text-base font-bold text-cocoa/80">
+                Today's vibe: Sip iced coffee like you're starring in a dramatic music video.
+              </p>
+            </div>
+            <button id="spinMoodBtn" class="btn-chaos bg-gradient-to-r from-purple-500 via-pink-500 to-amber-400 text-white font-display font-bold text-lg px-8 py-3.5 rounded-full shadow-lg border-2 border-white">
+              🎲 Spin My Royal Mood!
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECRET BROTHER MISSION -->
+    <section id="brother-mission" class="scroll-mt-24">
+      <div class="kingdom-card p-5 sm:p-7 bg-gradient-to-br from-amber-50 via-white to-lavender/50 border-amber-200">
+        <div class="text-center mb-4">
+          <span class="inline-block bg-amber-200 text-amber-900 font-display font-bold text-xs px-3 py-1 rounded-full mb-2">📞 TOP SECRET • CLASSIFIED</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-cocoa">
+            OPERATION: GET HER BROTHER'S NUMBER.
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-5 items-center max-w-3xl mx-auto">
+          <!-- Detective Hamster Animation -->
+          <div class="md:col-span-4 flex justify-center">
+            <div id="detectiveHamster" class="animate-float bg-white/90 border-4 border-amber-200 rounded-full p-4 shadow-md">
+              <svg viewBox="0 0 140 140" class="w-32 h-32">
+                <!-- Trench Coat -->
+                <path d="M35 125 L48 76 L92 76 L105 125 Z" fill="#C9A66B" stroke="#4A3548" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M56 76 L70 98 L84 76" fill="#E8D2A6" stroke="#4A3548" stroke-width="2.5"/>
+                <!-- Head -->
+                <circle cx="70" cy="58" r="28" fill="#F8C89B" stroke="#4A3548" stroke-width="3"/>
+                <circle cx="48" cy="40" r="8" fill="#F8C89B" stroke="#4A3548" stroke-width="2.5"/>
+                <circle cx="92" cy="40" r="8" fill="#F8C89B" stroke="#4A3548" stroke-width="2.5"/>
+                <!-- Detective Hat -->
+                <ellipse cx="70" cy="36" rx="34" ry="8" fill="#6E5042" stroke="#4A3548" stroke-width="2.5"/>
+                <path d="M48 36 Q70 10 92 36" fill="#8C6A58" stroke="#4A3548" stroke-width="2.5"/>
+                <!-- Eyes -->
+                <circle cx="60" cy="56" r="4" fill="#4A3548"/>
+                <circle cx="80" cy="56" r="4" fill="#4A3548"/>
+                <!-- Nose -->
+                <polygon points="67,63 73,63 70,67" fill="#FF7AA2"/>
+                <!-- Magnifying Glass -->
+                <line x1="94" y1="74" x2="112" y2="96" stroke="#4A3548" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="86" cy="64" r="14" fill="#D6F0FF" fill-opacity="0.65" stroke="#4A3548" stroke-width="3.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Mission Controls -->
+          <div class="md:col-span-8 text-center md:text-left space-y-3">
+            <p class="text-sm font-bold text-cocoa/80">
+              Our top agent (the hamster in a trench coat) has been assigned a very serious, totally respectful mission.
+            </p>
+            <button id="requestNumberBtn" class="btn-chaos bg-gradient-to-r from-amber-400 to-orange-400 text-cocoa font-display font-bold px-6 py-3 rounded-2xl shadow-md border-2 border-white text-base">
+              🕵️ REQUEST BROTHER'S NUMBER
+            </button>
+
+            <div id="missionResultBox" class="hidden bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm space-y-3">
+              <p class="font-display font-bold text-amber-800 text-sm sm:text-base">
+                "Mission initiated. Please ask the legendary brother for permission to share his number. Our detective hamster is waiting."
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="brotherNumberInput" type="tel" placeholder="Optional: enter number (only with permission!)" class="flex-1 bg-amber-50/70 border-2 border-amber-200 rounded-xl px-3.5 py-2 text-sm font-bold focus:outline-none focus:border-pink-400" />
+                <button id="submitMissionBtn" class="btn-chaos bg-pink-500 text-white font-bold px-4 py-2 rounded-xl text-sm shadow whitespace-nowrap">
+                  Submit to HQ 📡
+                </button>
+              </div>
+              <p id="missionSavedMsg" class="hidden text-xs font-extrabold text-emerald-600">
+                ✅ Received by Detective Hamster HQ! (Don't worry, nothing was sent anywhere externally — it's just saved right here for the vibes 🐹)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FUNNY SURPRISE & BREAKING NEWS -->
+    <section id="surprises" class="scroll-mt-24">
+      <div class="kingdom-card p-5 sm:p-7 text-center">
+        <span class="inline-block bg-pastelPink text-pink-700 font-display font-bold text-xs px-3 py-1 rounded-full mb-2">📰 CHAOS NEWS DESK</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-cocoa mb-2">Breaking News & Surprises</h2>
+        <p class="text-sm font-semibold text-cocoa/75 mb-5">Tap the button for a fresh royal decree, compliment, or hamster HR complaint.</p>
+
+        <div id="surpriseCard" class="max-w-lg mx-auto bg-gradient-to-r from-pastelPink via-white to-babyBlue border-4 border-white rounded-3xl p-5 sm:p-6 shadow-md mb-5 min-h-[116px] flex flex-col items-center justify-center">
+          <div id="surpriseTag" class="text-[11px] font-extrabold uppercase tracking-widest text-pink-600 mb-1">🚨 BREAKING NEWS</div>
+          <p id="surpriseText" class="font-display font-bold text-lg sm:text-xl text-cocoa">
+            "Breaking News: Local queen refuses to behave normally."
+          </p>
+        </div>
+
+        <button id="chaosNewsBtn" class="btn-chaos bg-gradient-to-r from-pink-500 to-purple-500 text-white font-display font-bold text-base sm:text-lg px-7 py-3 rounded-full shadow-lg border-2 border-white">
+          ✨ Generate Royal Surprise!
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. FINAL SURPRISE: THE ROYAL CORONATION -->
+    <section id="coronation" class="scroll-mt-24 pb-6">
+      <div class="kingdom-card p-6 sm:p-10 text-center bg-gradient-to-br from-yellow-100 via-pastelPink to-lavender border-4 border-white relative overflow-hidden">
+        <div class="text-5xl mb-3 animate-crown-glow inline-block">👑</div>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-cocoa mb-2">Ready for Your Official Title?</h2>
+        <p class="text-sm sm:text-base font-bold text-cocoa/80 max-w-md mx-auto mb-6">
+          You survived the hamster, tolerated Billu's attitude, and slayed every single room. Time for the grand finale.
+        </p>
+        <button id="coronationBtn" class="btn-chaos bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-300 text-cocoa font-display font-bold text-base sm:text-xl px-7 sm:px-10 py-4 rounded-full shadow-xl border-4 border-white animate-pulse">
+          CLICK HERE FOR YOUR OFFICIAL CROWN 👑
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-2 left-2 right-2 z-40">
+    <div class="kingdom-card px-2 py-2 flex items-center justify-around text-center">
+      <a href="#hero" class="flex flex-col items-center text-[10px] font-bold text-cocoa/80 hover:text-pink-500 px-1.5">
+        <span class="text-lg">🏰</span>Home
+      </a>
+      <a href="#fashion" class="flex flex-col items-center text-[10px] font-bold text-cocoa/80 hover:text-pink-500 px-1.5">
+        <span class="text-lg">👗</span>Fit
+      </a>
+      <a href="#pets" class="flex flex-col items-center text-[10px] font-bold text-cocoa/80 hover:text-pink-500 px-1.5">
+        <span class="text-lg">🐾</span>Pets
+      </a>
+      <a href="#games" class="flex flex-col items-center text-[10px] font-bold text-cocoa/80 hover:text-pink-500 px-1.5">
+        <span class="text-lg">🎮</span>Games
+      </a>
+      <a href="#brother-mission" class="flex flex-col items-center text-[10px] font-bold text-cocoa/80 hover:text-pink-500 px-1.5">
+        <span class="text-lg">🕵️</span>Spy
+      </a>
+      <a href="#coronation" class="flex flex-col items-center text-[10px] font-bold text-amber-600 px-1.5">
+        <span class="text-lg">👑</span>Crown
+      </a>
+    </div>
+  </nav>
+
+  <!-- Non-intrusive Toast Notification -->
+  <div id="toast" class="fixed top-20 right-3 left-3 sm:left-auto sm:w-80 z-50 pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+    <div class="kingdom-card bg-white/95 border-pink-300 px-4 py-3 flex items-start gap-3 shadow-xl">
+      <span id="toastIcon" class="text-2xl">📢</span>
+      <div>
+        <div id="toastTitle" class="text-[10px] font-extrabold uppercase tracking-wider text-pink-500">Royal Alert</div>
+        <div id="toastBody" class="text-xs sm:text-sm font-bold text-cocoa leading-snug">Hello Queen!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fit Rating Modal -->
+  <div id="fitModal" class="hidden fixed inset-0 z-50 bg-cocoa/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="kingdom-card max-w-sm w-full p-6 text-center animate-boing-once">
+      <div class="text-5xl mb-2">✨💅</div>
+      <h3 id="fitModalTitle" class="font-display font-bold text-2xl text-pink-500 mb-1">11/10 ROYAL SLAY</h3>
+      <p id="fitModalMsg" class="text-sm font-bold text-cocoa/85 mb-4">Billu is speechless. The hamster is crying.</p>
+      <div class="inline-block bg-pastelPink px-3 py-1 rounded-full text-xs font-extrabold text-pink-600 mb-5">+15 Princess Points Earned!</div>
+      <button id="closeFitModal" class="btn-chaos w-full bg-gradient-to-r from-pink-400 to-purple-400 text-white font-display font-bold py-2.5 rounded-2xl shadow">
+        Obviously 😌
+      </button>
+    </div>
+  </div>
+
+  <!-- FINAL CORONATION FULL-SCREEN MODAL -->
+  <div id="coronationModal" class="hidden fixed inset-0 z-[10000] bg-gradient-to-br from-pink-400/90 via-purple-400/90 to-sky-400/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="kingdom-card max-w-lg w-full p-7 sm:p-9 text-center relative overflow-hidden border-4 border-amber-300 shadow-2xl">
+      <div class="text-center mb-2">
+        <!-- Big Animated SVG Crown -->
+        <svg viewBox="0 0 180 120" class="w-36 h-24 mx-auto animate-crown-glow">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFE87C"/>
+              <stop offset="50%" stop-color="#FFC837"/>
+              <stop offset="100%" stop-color="#FF9F1C"/>
+            </linearGradient>
+          </defs>
+          <polygon points="22,94 14,32 58,64 90,16 122,64 166,32 158,94" fill="url(#goldGrad)" stroke="#4A3548" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="20" y="90" width="140" height="18" rx="8" fill="#FFD166" stroke="#4A3548" stroke-width="4"/>
+          <circle cx="14" cy="28" r="8" fill="#FF7AA2" stroke="#4A3548" stroke-width="3"/>
+          <circle cx="90" cy="14" r="10" fill="#56B4E9" stroke="#4A3548" stroke-width="3"/>
+          <circle cx="166" cy="28" r="8" fill="#FF7AA2" stroke="#4A3548" stroke-width="3"/>
+          <circle cx="56" cy="99" r="5" fill="#FF7AA2"/>
+          <circle cx="90" cy="99" r="6" fill="#9E7BFF"/>
+          <circle cx="124" cy="99" r="5" fill="#FF7AA2"/>
+        </svg>
+      </div>
+      <div class="inline-block bg-amber-100 text-amber-800 font-display font-bold text-xs px-3 py-1 rounded-full mb-2">
+        🎉 OFFICIAL CORONATION COMPLETE
+      </div>
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-cocoa mb-3">Long Live The Queen! 👑</h2>
+      <p class="font-display font-semibold text-base sm:text-lg text-cocoa/90 leading-relaxed bg-white/80 rounded-2xl p-4 border-2 border-amber-200 mb-5">
+        "Congratulations! You are officially the Queen of this extremely unserious kingdom. Your only responsibility is to smile, enjoy your little adventures and bully the hamster (politely)."
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button id="moreConfettiBtn" class="btn-chaos bg-softGold text-cocoa font-display font-bold px-5 py-2.5 rounded-full shadow border-2 border-white">
+          🎊 More Confetti!
+        </button>
+        <button id="closeCoronationBtn" class="btn-chaos bg-pink-500 text-white font-display font-bold px-6 py-2.5 rounded-full shadow border-2 border-white">
+          Back to Kingdom
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. GLOBAL STATE & SOUND ENGINE (Web Audio API)
+    // =========================================================
+    const state = {
+      points: 0,
+      soundOn: true,
+      outfit: 'gown',
+      hair: 'wavy',
+      crown: 'tiara',
+      accessory: 'hearts',
+      catCount: 0,
+      dogCount: 0,
+      hamsterCount: 0,
+      horseBest: 0,
+    };
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playSound(type = 'pop') {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === 'pop') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.start(now); osc.stop(now + 0.11);
+      } else if (type === 'boing') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(560, now + 0.16);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now); osc.stop(now + 0.23);
+      } else if (type === 'squeak') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(980, now);
+        osc.frequency.exponentialRampToValueAtTime(1450, now + 0.06);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.start(now); osc.stop(now + 0.17);
+      } else if (type === 'meow') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.28);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.start(now); osc.stop(now + 0.32);
+      } else if (type === 'chime') {
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.value = freq;
+          o.connect(g); g.connect(ctx.destination);
+          g.gain.setValueAtTime(0.1, now + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.25);
+          o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.26);
+        });
+      } else if (type === 'sneaky') {
+        const notes = [330, 311, 293, 392];
+        notes.forEach((freq, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.value = freq;
+          o.connect(g); g.connect(ctx.destination);
+          g.gain.setValueAtTime(0.11, now + i * 0.11);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.15);
+          o.start(now + i * 0.11); o.stop(now + i * 0.11 + 0.16);
+        });
+      } else if (type === 'fanfare') {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.value = freq;
+          o.connect(g); g.connect(ctx.destination);
+          const t = now + i * 0.12;
+          g.gain.setValueAtTime(0.16, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+          o.start(t); o.stop(t + 0.5);
+        });
+      }
+    }
+
+    function addPoints(amount) {
+      state.points += amount;
+      document.getElementById('statPoints').textContent = state.points;
+      document.getElementById('headerPoints').textContent = state.points;
+    }
+
+    function spawnEmoji(x, y, emoji) {
+      const el = document.createElement('div');
+      el.className = 'floating-emoji';
+      el.textContent = emoji;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1000);
+    }
+
+    function launchConfetti(count = 60) {
+      const colors = ['#FF7AA2', '#FFD166', '#9E7BFF', '#56B4E9', '#FF9EC4', '#A8E6CF'];
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.width = (8 + Math.random() * 8) + 'px';
+        c.style.height = (8 + Math.random() * 10) + 'px';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (2.2 + Math.random() * 2.4) + 's';
+        c.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5200);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(title, body, icon = '📢') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastBody').textContent = body;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3600);
+    }
+
+    // Sound Toggle
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      document.getElementById('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = state.soundOn ? 'Sound ON' : 'Sound OFF';
+      if (state.soundOn) playSound('pop');
+    });
+
+    // =========================================================
+    // 2. AVATAR SVG GENERATOR (Shared by Hero & Dress-Up)
+    // =========================================================
+    function buildAvatarSVG() {
+      const { outfit, hair, crown, accessory } = state;
+
+      // Back Hair
+      let backHair = '';
+      if (hair === 'wavy') {
+        backHair = `<path d="M55 62 Q40 120 56 156 L144 156 Q160 120 145 62 Z" fill="#4A2E3E" stroke="#36202C" stroke-width="3"/>`;
+      } else if (hair === 'pigtails') {
+        backHair = `
+          <circle cx="48" cy="96" r="24" fill="#4A2E3E" stroke="#36202C" stroke-width="3"/>
+          <circle cx="152" cy="96" r="24" fill="#4A2E3E" stroke="#36202C" stroke-width="3"/>
+          <circle cx="58" cy="80" r="6" fill="#FF7AA2"/>
+          <circle cx="142" cy="80" r="6" fill="#FF7AA2"/>`;
+      } else if (hair === 'bun') {
+        backHair = `<circle cx="100" cy="36" r="22" fill="#4A2E3E" stroke="#36202C" stroke-width="3"/>`;
+      } else if (hair === 'bob') {
+        backHair = `<path d="M52 72 Q46 118 62 126 L138 126 Q154 118 148 72 Z" fill="#4A2E3E" stroke="#36202C" stroke-width="3"/>`;
+      }
+
+      // Outfit
+      let outfitSVG = '';
+      if (outfit === 'gown') {
+        outfitSVG = `
+          <path d="M72 132 L128 132 L152 204 L48 204 Z" fill="#FF9EC4" stroke="#4A3548" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M78 132 L100 156 L122 132" fill="#FFFDF9" stroke="#4A3548" stroke-width="2.5"/>
+          <circle cx="100" cy="176" r="5" fill="#FFD166"/>`;
+      } else if (outfit === 'hoodie') {
+        outfitSVG = `
+          <path d="M62 134 L138 134 L144 204 L56 204 Z" fill="#B69CFF" stroke="#4A3548" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="78" y="168" width="44" height="22" rx="8" fill="#9E7BFF" stroke="#4A3548" stroke-width="2.5"/>
+          <line x1="90" y1="136" x2="90" y2="156" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+          <line x1="110" y1="136" x2="110" y2="156" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>`;
+      } else if (outfit === 'streetwear') {
+        outfitSVG = `
+          <path d="M60 134 L140 134 L146 204 L54 204 Z" fill="#4A3548" stroke="#36202C" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="100" y="170" text-anchor="middle" fill="#FFD166" font-family="Fredoka" font-weight="700" font-size="16">CHAOS</text>`;
+      } else if (outfit === 'strawberry') {
+        outfitSVG = `
+          <path d="M72 132 L128 132 L148 204 L52 204 Z" fill="#FFE4EC" stroke="#4A3548" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="82" y="166" font-size="16">🍓</text>
+          <text x="108" y="182" font-size="16">🍓</text>
+          <text x="88" y="194" font-size="14">🍓</text>`;
+      } else {
+        // pajamas
+        outfitSVG = `
+          <path d="M64 134 L136 134 L140 204 L60 204 Z" fill="#D6F0FF" stroke="#4A3548" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="74" y="164" font-size="14">☁️</text>
+          <text x="110" y="176" font-size="14">⭐</text>
+          <text x="84" y="194" font-size="14">🌙</text>`;
+      }
+
+      // Cape behind body if accessory === 'cape'
+      const capeSVG = accessory === 'cape'
+        ? `<path d="M68 132 L26 202 L174 202 L132 132 Z" fill="#FF6B9D" stroke="#4A3548" stroke-width="3" stroke-linejoin="round"/>`
+        : '';
+
+      // Crown / Headwear
+      let crownSVG = '';
+      if (crown === 'tiara') {
+        crownSVG = `<polygon points="74,48 80,28 92,40 100,22 108,40 120,28 126,48" fill="#FFD166" stroke="#4A3548" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="100" cy="40" r="4" fill="#FF7AA2"/>`;
+      } else if (crown === 'giant') {
+        crownSVG = `<polygon points="58,52 54,14 82,36 100,8 118,36 146,14 142,52" fill="#FFD166" stroke="#4A3548" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="100" cy="40" r="6" fill="#9E7BFF"/>`;
+      } else if (crown === 'frog') {
+        crownSVG = `<path d="M58 58 Q100 22 142 58 Z" fill="#7ED957" stroke="#4A3548" stroke-width="3"/>
+                    <circle cx="76" cy="36" r="10" fill="#7ED957" stroke="#4A3548" stroke-width="3"/>
+                    <circle cx="76" cy="36" r="4" fill="#4A3548"/>
+                    <circle cx="124" cy="36" r="10" fill="#7ED957" stroke="#4A3548" stroke-width="3"/>
+                    <circle cx="124" cy="36" r="4" fill="#4A3548"/>`;
+      } else if (crown === 'flowers') {
+        crownSVG = `<text x="64" y="50" font-size="22">🌸</text><text x="89" y="46" font-size="22">🌼</text><text x="114" y="50" font-size="22">🌸</text>`;
+      }
+
+      // Face Accessories
+      let accSVG = '';
+      if (accessory === 'hearts') {
+        accSVG = `
+          <text x="65" y="96" font-size="26">💕</text>
+          <text x="103" y="96" font-size="26">💕</text>
+          <line x1="90" y1="88" x2="110" y2="88" stroke="#FF7AA2" stroke-width="3"/>`;
+      } else if (accessory === 'shades') {
+        accSVG = `
+          <rect x="66" y="78" width="28" height="18" rx="6" fill="#2B212A" stroke="#4A3548" stroke-width="2.5"/>
+          <rect x="106" y="78" width="28" height="18" rx="6" fill="#2B212A" stroke="#4A3548" stroke-width="2.5"/>
+          <line x1="94" y1="85" x2="106" y2="85" stroke="#2B212A" stroke-width="3.5"/>`;
+      } else if (accessory === 'boba') {
+        accSVG = `<text x="132" y="176" font-size="38">🧋</text>`;
+      } else if (accessory === 'bag') {
+        accSVG = `<text x="26" y="178" font-size="34">👜</text>`;
+      }
+
+      return `
+        <svg viewBox="0 0 200 210" class="w-full h-full drop-shadow-md">
+          ${capeSVG}
+          ${backHair}
+          <!-- Neck -->
+          <rect x="90" y="114" width="20" height="24" fill="#FFE0C8" stroke="#4A3548" stroke-width="3"/>
+          ${outfitSVG}
+          <!-- Face -->
+          <circle cx="100" cy="84" r="42" fill="#FFE0C8" stroke="#4A3548" stroke-width="3.5"/>
+          <!-- Bangs -->
+          <path d="M58 76 Q76 46 100 54 Q124 46 142 76 Q128 58 100 66 Q72 58 58 76 Z" fill="#4A2E3E" stroke="#36202C" stroke-width="2.5"/>
+          <!-- Eyes -->
+          <circle cx="82" cy="88" r="6" fill="#4A3548"/>
+          <circle cx="84" cy="86" r="2.2" fill="#FFFFFF"/>
+          <circle cx="118" cy="88" r="6" fill="#4A3548"/>
+          <circle cx="120" cy="86" r="2.2" fill="#FFFFFF"/>
+          <!-- Rosy Cheeks -->
+          <ellipse cx="70" cy="100" rx="8" ry="4.5" fill="#FF9EC4" opacity="0.75"/>
+          <ellipse cx="130" cy="100" rx="8" ry="4.5" fill="#FF9EC4" opacity="0.75"/>
+          <!-- Happy Smile -->
+          <path d="M90 104 Q100 113 110 104" fill="none" stroke="#4A3548" stroke-width="3" stroke-linecap="round"/>
+          ${crownSVG}
+          ${accSVG}
+        </svg>`;
+    }
+
+    function renderAvatars() {
+      const svg = buildAvatarSVG();
+      document.getElementById('heroAvatarMount').innerHTML = svg;
+      document.getElementById('dressupAvatarMount').innerHTML = svg;
+    }
+
+    // Hero Avatar Clickable Dialogues
+    const queenDialogues = [
+      "I'm not short, I'm concentrated awesome. ✨",
+      "Who ate my snacks? Was it the hamster?",
+      "Bow down, peasants. Respectfully. 😌",
+      "5'4\" of pure chaos and great taste.",
+      "I need iced coffee and a nap, immediately.",
+      "Billu just gave me side-eye. Should I be scared?",
+      "Today's agenda: slay, snack, repeat. 💅"
+    ];
+
+    document.getElementById('heroAvatarBtn').addEventListener('click', (e) => {
+      playSound('pop');
+      const line = queenDialogues[Math.floor(Math.random() * queenDialogues.length)];
+      const bubble = document.getElementById('heroSpeechBubble');
+      bubble.textContent = `"${line}"`;
+      const mount = document.getElementById('heroAvatarMount');
+      mount.classList.remove('animate-boing-once');
+      void mount.offsetWidth;
+      mount.classList.add('animate-boing-once');
+      spawnEmoji(e.clientX, e.clientY, '👑');
+      addPoints(2);
+    });
+
+    // Dress-Up Studio Controls
+    const wardrobe = {
+      outfit: [
+        { id: 'gown', label: '👗 Royal Gown' },
+        { id: 'hoodie', label: '🧥 Cozy Hoodie' },
+        { id: 'streetwear', label: '😎 Chaos Tee' },
+        { id: 'strawberry', label: '🍓 Strawberry' },
+        { id: 'pajamas', label: '🌙 Pajamas' },
+      ],
+      hair: [
+        { id: 'wavy', label: '🌊 Wavy' },
+        { id: 'bun', label: '🍡 High Bun' },
+        { id: 'pigtails', label: '🎀 Pigtails' },
+        { id: 'bob', label: '✂️ Bob Cut' },
+      ],
+      crown: [
+        { id: 'tiara', label: '👑 Golden Tiara' },
+        { id: 'giant', label: '🏆 Giant Crown' },
+        { id: 'frog', label: '🐸 Frog Hat' },
+        { id: 'flowers', label: '🌸 Flower Crown' },
+      ],
+      accessory: [
+        { id: 'hearts', label: '💕 Heart Shades' },
+        { id: 'shades', label: '🕶️ Cool Shades' },
+        { id: 'boba', label: '🧋 Boba Cup' },
+        { id: 'bag', label: '👜 Sparkle Bag' },
+        { id: 'cape', label: '🦸 Tiny Cape' },
+      ],
+    };
+
+    function renderWardrobeButtons() {
+      const mapping = [
+        ['outfit', 'outfitOptions'],
+        ['hair', 'hairOptions'],
+        ['crown', 'crownOptions'],
+        ['accessory', 'accessoryOptions'],
+      ];
+      mapping.forEach(([key, elId]) => {
+        const container = document.getElementById(elId);
+        container.innerHTML = '';
+        wardrobe[key].forEach(item => {
+          const btn = document.createElement('button');
+          const active = state[key] === item.id;
+          btn.className = `btn-chaos px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 ${
+            active
+              ? 'bg-pink-500 text-white border-white shadow'
+              : 'bg-white text-cocoa border-pink-100 hover:border-pink-300'
+          }`;
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => {
+            state[key] = item.id;
+            playSound('pop');
+            renderAvatars();
+            renderWardrobeButtons();
+          });
+          container.appendChild(btn);
+        });
+      });
+    }
+
+    document.getElementById('randomizeFitBtn').addEventListener('click', () => {
+      ['outfit', 'hair', 'crown', 'accessory'].forEach(key => {
+        const arr = wardrobe[key];
+        state[key] = arr[Math.floor(Math.random() * arr.length)].id;
+      });
+      playSound('boing');
+      renderAvatars();
+      renderWardrobeButtons();
+      showToast('Fashion Disaster!', 'A chaotic new look has been summoned.', '🎲');
+    });
+
+    const fitRatings = [
+      { title: '1000/10 ROYAL SLAY', msg: 'Vogue is shaking. Billu actually blinked in approval.' },
+      { title: 'CERTIFIED ICON', msg: 'Giving "I woke up like this and stole everyone’s snacks."' },
+      { title: 'DELULU COUTURE', msg: 'Zero thoughts, maximum drip. The kingdom approves.' },
+      { title: 'MAIN CHARACTER FIT', msg: 'A slight breeze would definitely play dramatic music behind you.' },
+    ];
+
+    document.getElementById('rateFitBtn').addEventListener('click', () => {
+      playSound('chime');
+      const r = fitRatings[Math.floor(Math.random() * fitRatings.length)];
+      document.getElementById('fitModalTitle').textContent = r.title;
+      document.getElementById('fitModalMsg').textContent = r.msg;
+      document.getElementById('fitModal').classList.remove('hidden');
+      addPoints(15);
+      launchConfetti(28);
+    });
+    document.getElementById('closeFitModal').addEventListener('click', () => {
+      playSound('pop');
+      document.getElementById('fitModal').classList.add('hidden');
+    });
+
+    // =========================================================
+    // 3. ANIMAL GANG INTERACTIONS
+    // =========================================================
+    const catLines = [
+      "Pay rent.",
+      "I judged you. You failed.",
+      "Bring tuna immediately.",
+      "Why are you touching me, peasant?",
+      "I knocked over your water cup. You're welcome."
+    ];
+    const dogLines = [
+      "ALERT: Someone breathed near the Queen!",
+      "I would die for you. Also is that a cheese wrapper?",
+      "Do not worry, I barked at the wind.",
+      "10/10 loyal bodyguard, 0/10 personal space.",
+      "WHO IS A GOOD QUEEN? YOU ARE!"
+    ];
+    const hamsterLines = [
+      "I plead the fifth.",
+      "Where is my sunflower seed salary?",
+      "Catch me if you can, tall-ish human.",
+      "No, I didn't eat the cookies. (cheeks visibly full)",
+      "I am small, fast, and legally unstoppable."
+    ];
+
+    function setupPet(btnId, dialogueId, scoreId, barId, lines, soundType, emoji, animClass, countKey) {
+      document.getElementById(btnId).addEventListener('click', (e) => {
+        playSound(soundType);
+        state[countKey]++;
+        document.getElementById(scoreId).textContent = state[countKey];
+        const line = lines[Math.floor(Math.random() * lines.length)];
+        document.getElementById(dialogueId).textContent = `"${line}"`;
+        const pct = Math.min(100, 20 + state[countKey] * 8);
+        document.getElementById(barId).style.width = pct + '%';
+        const btn = document.getElementById(btnId);
+        btn.classList.remove(animClass);
+        void btn.offsetWidth;
+        btn.classList.add(animClass);
+        spawnEmoji(e.clientX, e.clientY, emoji);
+        addPoints(3);
+      });
+    }
+
+    setupPet('catBtn', 'catDialogue', 'catScore', 'catBar', catLines, 'meow', '😾', 'animate-sassy-once', 'catCount');
+    setupPet('dogBtn', 'dogDialogue', 'dogScore', 'dogBar', dogLines, 'boing', '💙', 'animate-boing-once', 'dogCount');
+    setupPet('hamsterBtn', 'hamsterDialogue', 'hamsterScore', 'hamsterBar', hamsterLines, 'squeak', '🍪', 'animate-wiggle-once', 'hamsterCount');
+
+    // =========================================================
+    // 4. MINI-GAMES TABS
+    // =========================================================
+    document.querySelectorAll('.game-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        playSound('pop');
+        const target = tab.dataset.gameTab;
+        document.querySelectorAll('.game-tab').forEach(t => {
+          t.classList.remove('bg-pink-500', 'text-white');
+          t.classList.add('bg-white', 'text-cocoa');
+        });
+        tab.classList.add('bg-pink-500', 'text-white');
+        tab.classList.remove('bg-white', 'text-cocoa');
+        document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`game-${target}`).classList.remove('hidden');
+        if (target === 'horse') resizeHorseCanvas();
+      });
+    });
+
+    // --- GAME A: HORSE RIDING ADVENTURE (Canvas) ---
+    const canvas = document.getElementById('horseCanvas');
+    const ctx = canvas.getContext('2d');
+    let horseRunning = false;
+    let horseScore = 0;
+    let horseSpeed = 5;
+    let horseFrame = null;
+    let playerY = 0;
+    let playerVY = 0;
+    const gravity = 0.72;
+    const groundOffset = 38;
+    let obstacles = [];
+    let carrots = [];
+    let spawnTimer = 0;
+
+    function resizeHorseCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0) {
+        canvas.width = rect.width;
+        canvas.height = 220;
+      }
+    }
+    window.addEventListener('resize', resizeHorseCanvas);
+
+    function startHorseGame() {
+      resizeHorseCanvas();
+      horseRunning = true;
+      horseScore = 0;
+      horseSpeed = 5.2;
+      playerY = canvas.height - groundOffset;
+      playerVY = 0;
+      obstacles = [];
+      carrots = [];
+      spawnTimer = 0;
+      document.getElementById('horseScore').textContent = '0';
+      document.getElementById('horseOverlay').classList.add('hidden');
+      playSound('chime');
+      if (horseFrame) cancelAnimationFrame(horseFrame);
+      horseLoop();
+    }
+
+    function jumpHorse() {
+      if (!horseRunning) return;
+      const groundY = canvas.height - groundOffset;
+      if (playerY >= groundY - 4) {
+        playerVY = -13.2;
+        playSound('boing');
+      }
+    }
+
+    document.getElementById('horseStartBtn').addEventListener('click', startHorseGame);
+    document.getElementById('horseOverlayBtn').addEventListener('click', startHorseGame);
+    canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); jumpHorse(); });
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && horseRunning) {
+        e.preventDefault();
+        jumpHorse();
+      }
+    });
+
+    function horseLoop() {
+      if (!horseRunning) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      const groundY = h - groundOffset;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+      sky.addColorStop(0, '#D6F0FF');
+      sky.addColorStop(1, '#FFE4EC');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, groundY);
+
+      // Ground
+      ctx.fillStyle = '#B8E8A2';
+      ctx.fillRect(0, groundY, w, groundOffset);
+      ctx.fillStyle = '#92D37A';
+      ctx.fillRect(0, groundY, w, 6);
+
+      // Physics
+      playerVY += gravity;
+      playerY += playerVY;
+      if (playerY > groundY) {
+        playerY = groundY;
+        playerVY = 0;
+      }
+
+      // Draw Cute Princess on Horse (flipped emoji facing right)
+      const px = 64;
+      ctx.save();
+      ctx.translate(px, playerY - 8);
+      ctx.scale(-1, 1);
+      ctx.font = '40px serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🐴', 0, 0);
+      ctx.font = '22px serif';
+      ctx.fillText('👸', 2, -22);
+      ctx.restore();
+
+      // Spawn obstacles & carrots
+      spawnTimer++;
+      if (spawnTimer > Math.max(48, 86 - horseSpeed * 3)) {
+        spawnTimer = 0;
+        const obsEmojis = ['🪨', '🚧', '😾'];
+        obstacles.push({
+          x: w + 30,
+          emoji: obsEmojis[Math.floor(Math.random() * obsEmojis.length)],
+        });
+        if (Math.random() < 0.78) {
+          carrots.push({
+            x: w + 110,
+            y: groundY - 58 - Math.random() * 44,
+          });
+        }
+      }
+
+      // Update & draw obstacles
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const o = obstacles[i];
+        o.x -= horseSpeed;
+        ctx.font = '32px serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(o.emoji, o.x, groundY - 4);
+
+        // Collision check
+        if (Math.abs(o.x - px) < 22 && Math.abs(playerY - groundY) < 28) {
+          horseRunning = false;
+          playSound('meow');
+          if (horseScore > state.horseBest) {
+            state.horseBest = horseScore;
+            document.getElementById('horseBest').textContent = state.horseBest;
+          }
+          document.getElementById('horseOverlayTitle').textContent = 'Oops! Dramatic Crash!';
+          document.getElementById('horseOverlaySub').textContent = `You earned ${horseScore} Princess Points on that ride!`;
+          document.getElementById('horseOverlayBtn').textContent = 'Ride Again! 🐴';
+          document.getElementById('horseOverlay').classList.remove('hidden');
+          return;
+        }
+        if (o.x < -40) obstacles.splice(i, 1);
+      }
+
+      // Update & draw carrots
+      for (let i = carrots.length - 1; i >= 0; i--) {
+        const c = carrots[i];
+        c.x -= horseSpeed;
+        ctx.font = '28px serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🥕', c.x, c.y);
+
+        if (Math.abs(c.x - px) < 30 && Math.abs(c.y - (playerY - 22)) < 38) {
+          carrots.splice(i, 1);
+          horseScore += 10;
+          addPoints(10);
+          horseSpeed = Math.min(10.5, horseSpeed + 0.16);
+          document.getElementById('horseScore').textContent = horseScore;
+          playSound('pop');
+        } else if (c.x < -40) {
+          carrots.splice(i, 1);
+        }
+      }
+
+      horseFrame = requestAnimationFrame(horseLoop);
+    }
+
+    // --- GAME B: SAVE THE HAMSTER ---
+    const hamsterGrid = document.getElementById('hamsterGrid');
+    let moleTimer = null;
+    let molePopTimer = null;
+    let moleTimeLeft = 20;
+    let moleScore = 0;
+    let moleCombo = 0;
+    let moleActive = false;
+
+    for (let i = 0; i < 6; i++) {
+      const hole = document.createElement('div');
+      hole.className = 'hamster-hole rounded-full h-24 sm:h-28 w-full';
+      hole.innerHTML = `<div class="hamster-mole text-5xl select-none">🐹</div>`;
+      hole.addEventListener('pointerdown', (e) => {
+        if (!moleActive) return;
+        if (hole.classList.contains('active')) {
+          hole.classList.remove('active');
+          moleScore++;
+          moleCombo++;
+          const pts = 5 + Math.min(10, moleCombo);
+          addPoints(pts);
+          document.getElementById('moleScore').textContent = moleScore;
+          document.getElementById('moleCombo').textContent = moleCombo;
+          playSound('squeak');
+          spawnEmoji(e.clientX, e.clientY, '✨');
+        } else {
+          moleCombo = 0;
+          document.getElementById('moleCombo').textContent = '0';
+        }
+      });
+      hamsterGrid.appendChild(hole);
+    }
+
+    document.getElementById('moleStartBtn').addEventListener('click', () => {
+      clearInterval(moleTimer);
+      clearInterval(molePopTimer);
+      moleActive = true;
+      moleTimeLeft = 20;
+      moleScore = 0;
+      moleCombo = 0;
+      document.getElementById('moleTime').textContent = moleTimeLeft;
+      document.getElementById('moleScore').textContent = '0';
+      document.getElementById('moleCombo').textContent = '0';
+      playSound('chime');
+
+      const holes = [...hamsterGrid.children];
+      molePopTimer = setInterval(() => {
+        holes.forEach(h => h.classList.remove('active'));
+        const pick = holes[Math.floor(Math.random() * holes.length)];
+        pick.classList.add('active');
+      }, 720);
+
+      moleTimer = setInterval(() => {
+        moleTimeLeft--;
+        document.getElementById('moleTime').textContent = moleTimeLeft;
+        if (moleTimeLeft <= 0) {
+          moleActive = false;
+          clearInterval(moleTimer);
+          clearInterval(molePopTimer);
+          holes.forEach(h => h.classList.remove('active'));
+          playSound('fanfare');
+          showToast('Hamster Apprehended!', `You caught the tiny criminal ${moleScore} times!`, '🐹');
+        }
+      }, 1000);
+    });
+
+    // --- GAME C: MOOD RANDOMIZER ---
+    const moods = [
+      { e: '🧸', t: 'Ferally Cozy', a: 'Wrap yourself in a blanket burrito and ignore 100% of responsibilities.' },
+      { e: '💅', t: 'Delulu Royalty', a: 'Walk around your room pretending you own a tiny European castle.' },
+      { e: '🍿', t: 'Snack Goblin', a: 'Raid the kitchen like a sneaky hamster at 2:00 PM.' },
+      { e: '😴', t: 'Dramatically Sleepy', a: 'Take a power nap that lasts 3 business days.' },
+      { e: '✨', t: 'Main Character Energy', a: 'Put on your favorite playlist and stare out the window dramatically.' },
+      { e: '🧋', t: 'Boba-Fueled Chaos', a: 'Treat yourself to something delicious because you survived today.' }
+    ];
+
+    document.getElementById('spinMoodBtn').addEventListener('click', () => {
+      playSound('boing');
+      const m = moods[Math.floor(Math.random() * moods.length)];
+      const emojiEl = document.getElementById('moodEmojiBig');
+      emojiEl.classList.remove('animate-spin-once');
+      void emojiEl.offsetWidth;
+      emojiEl.classList.add('animate-spin-once');
+      emojiEl.textContent = m.e;
+      document.getElementById('moodTitleBig').textContent = m.t;
+      document.getElementById('moodActivityBig').textContent = m.a;
+      document.getElementById('statMoodEmoji').textContent = m.e;
+      document.getElementById('statMood').textContent = m.t;
+      addPoints(5);
+    });
+
+    // =========================================================
+    // 5. SECRET BROTHER MISSION
+    // =========================================================
+    document.getElementById('requestNumberBtn').addEventListener('click', () => {
+      playSound('sneaky');
+      const box = document.getElementById('missionResultBox');
+      box.classList.remove('hidden');
+      const det = document.getElementById('detectiveHamster');
+      det.classList.remove('animate-wiggle-once');
+      void det.offsetWidth;
+      det.classList.add('animate-wiggle-once');
+      showToast('Mission Initiated!', 'Detective Hamster is on standby.', '🕵️');
+    });
+
+    document.getElementById('submitMissionBtn').addEventListener('click', () => {
+      playSound('chime');
+      document.getElementById('missionSavedMsg').classList.remove('hidden');
+      addPoints(20);
+      launchConfetti(22);
+    });
+
+    // =========================================================
+    // 6. FUNNY SURPRISE & BREAKING NEWS
+    // =========================================================
+    const surprises = [
+      { tag: '🚨 BREAKING NEWS', text: 'Breaking News: Local queen refuses to behave normally.' },
+      { tag: '😿 OFFICIAL COMPLAINT', text: 'Your cat has officially filed a complaint against you.' },
+      { tag: '💸 HR UPDATE', text: 'Your hamster wants a salary increment.' },
+      { tag: '🏆 PROMOTION', text: 'You have been promoted to CEO of Being Adorable.' },
+      { tag: '✨ DAILY QUEST', text: "Today's mission: Eat something delicious and enjoy yourself." },
+      { tag: '🐶 SECURITY REPORT', text: 'The dog barked at a suspicious leaf for your safety.' },
+      { tag: '📏 SCIENCE FACT', text: 'Scientists confirm 5\'4" is the exact height for maximum icon energy.' },
+    ];
+
+    let surpriseIdx = 0;
+    document.getElementById('chaosNewsBtn').addEventListener('click', () => {
+      playSound('pop');
+      surpriseIdx = (surpriseIdx + 1) % surprises.length;
+      const s = surprises[surpriseIdx];
+      document.getElementById('surpriseTag').textContent = s.tag;
+      document.getElementById('surpriseText').textContent = `"${s.text}"`;
+      const card = document.getElementById('surpriseCard');
+      card.classList.remove('animate-boing-once');
+      void card.offsetWidth;
+      card.classList.add('animate-boing-once');
+      addPoints(5);
+    });
+
+    // Occasional funny toast notification
+    setTimeout(() => {
+      showToast('Breaking News', 'Local queen refuses to behave normally.', '🚨');
+    }, 5500);
+
+    // =========================================================
+    // 7. FINAL SURPRISE: THE ROYAL CORONATION
+    // =========================================================
+    document.getElementById('coronationBtn').addEventListener('click', () => {
+      playSound('fanfare');
+      document.getElementById('coronationModal').classList.remove('hidden');
+      launchConfetti(90);
+      addPoints(100);
+    });
+    document.getElementById('moreConfettiBtn').addEventListener('click', () => {
+      playSound('chime');
+      launchConfetti(80);
+    });
+    document.getElementById('closeCoronationBtn').addEventListener('click', () => {
+      playSound('pop');
+      document.getElementById('coronationModal').classList.add('hidden');
+    });
+
+    // =========================================================
+    // INIT
+    // =========================================================
+    renderAvatars();
+    renderWardrobeButtons();
+    window.addEventListener('load', () => {
+      resizeHorseCanvas();
+    });
+  </script>
+</body>
+</html>
